@@ -35,22 +35,22 @@ async function loadData() {
     checkNewQuakes(quakes);
     render(quakes);
     lastFetch = Date.now();
-    setTimeout(loadData, 60000);       // agli fetch 60 second baad
+    setTimeout(loadData, 60000);       // next fetch after 60 seconds
   } catch (err) {
     console.error(err);
-    $("alertBanner").textContent = "Data load nahi hua, 10 second baad dobara try hoga...";
+    $("alertBanner").textContent = "Failed to load data. Retrying in 10 seconds...";
     $("alertBanner").className = "alert alert-warning";
-    setTimeout(loadData, 10000);       // error par retry
+    setTimeout(loadData, 10000);       // retry after an error
   }
 }
 
-// ---------- Naye earthquakes detect karo ----------
+// ---------- Detect new earthquakes ----------
 function checkNewQuakes(quakes) {
   if (seenIds.size > 0) {
     const fresh = quakes.filter(q => !seenIds.has(q.id));
     if (fresh.length > 0) {
       const box = $("newQuakeNotice");
-      box.textContent = fresh.length + " naya earthquake detect hua! Sab se naya: M" +
+      box.textContent = fresh.length + " new earthquake(s) detected! Latest: M" +
         fresh[0].mag + " - " + fresh[0].place;
       box.classList.remove("hidden");
       setTimeout(() => box.classList.add("hidden"), 15000);
@@ -59,7 +59,7 @@ function checkNewQuakes(quakes) {
   seenIds = new Set(quakes.map(q => q.id));
 }
 
-// ---------- Screen update ----------
+// ---------- Update the screen ----------
 function render(quakes) {
   const total = quakes.length;
   const big = quakes.filter(q => q.mag >= 5);
@@ -76,16 +76,16 @@ function render(quakes) {
   // Alert banner (insight)
   const banner = $("alertBanner");
   if (big.length > 0) {
-    banner.textContent = "Alert: pichle 24 ghante mein " + big.length +
-      " earthquake(s) magnitude 5+ ke aaye. Sab se bara: M" + strongest.mag.toFixed(1) +
-      " (" + strongest.place + ")";
+    banner.textContent = "Alert: " + big.length +
+      " earthquake(s) of magnitude 5+ in the last 24 hours. Strongest: M" +
+      strongest.mag.toFixed(1) + " (" + strongest.place + ")";
     banner.className = "alert alert-danger";
   } else if (strongest.mag >= 4) {
-    banner.textContent = "Dhyan: sab se bara earthquake M" + strongest.mag.toFixed(1) +
-      " raha (" + strongest.place + ")";
+    banner.textContent = "Notice: the strongest earthquake in the last 24 hours is M" +
+      strongest.mag.toFixed(1) + " (" + strongest.place + ")";
     banner.className = "alert alert-warning";
   } else {
-    banner.textContent = "Koi bara earthquake nahi aaya. Sab se bara: M" +
+    banner.textContent = "No major earthquakes in the last 24 hours. Strongest: M" +
       strongest.mag.toFixed(1) + " (" + strongest.place + ")";
     banner.className = "alert alert-info";
   }
@@ -118,7 +118,7 @@ function renderCharts(quakes) {
     else ranges[4]++;
   });
 
-  // Chart 2: per hour (last 24 hours)
+  // Chart 2: earthquakes per hour (last 24 hours)
   const hours = new Array(24).fill(0);
   const now = Date.now();
   quakes.forEach(q => {
@@ -152,10 +152,10 @@ function renderCharts(quakes) {
   }
 }
 
-// ---------- Har second "updated ago" (setInterval) ----------
+// ---------- "Updated ago" counter every second (setInterval) ----------
 setInterval(() => {
   const s = Math.floor((Date.now() - lastFetch) / 1000);
-  $("updated").textContent = "Last updated: " + s + " second pehle";
+  $("updated").textContent = "Last updated: " + s + " seconds ago";
   if (latestTime) $("latestAgo").textContent = timeAgo(latestTime);
 }, 1000);
 
