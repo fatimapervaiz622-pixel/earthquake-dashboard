@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Earthquake Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Live Earthquake Dashboard</h1>
+    <p id="updated" class="updated">Loading...</p>
+  </header>
+
+  <div id="alertBanner" class="alert alert-info">Data load ho raha hai...</div>
+  <div id="newQuakeNotice" class="notice hidden"></div>
+
+  <section class="cards">
+    <div class="card">
+      <h3>Total (24h)</h3>
+      <p id="totalCount" class="card-value">-</p>
+    </div>
+    <div class="card">
+      <h3>Strongest</h3>
+      <p id="strongestMag" class="card-value">-</p>
+      <small id="strongestPlace" class="card-sub"></small>
+    </div>
+    <div class="card">
+      <h3>Latest Quake</h3>
+      <p id="latestAgo" class="card-value">-</p>
+      <small id="latestPlace" class="card-sub"></small>
+    </div>
+    <div class="card">
+      <h3>M5+ Quakes</h3>
+      <p id="bigCount" class="card-value">-</p>
+    </div>
+  </section>
+
+  <section class="charts">
+    <div class="chart-box">
+      <h2>Magnitude Distribution</h2>
+      <canvas id="magChart"></canvas>
+    </div>
+    <div class="chart-box">
+      <h2>Earthquakes per Hour</h2>
+      <canvas id="hourChart"></canvas>
+    </div>
+  </section>
+
+  <section class="list-box">
+    <h2>Latest 10 Earthquakes</h2>
+    <ul id="quakeList" class="quake-list"></ul>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
